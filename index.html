@@ -13,7 +13,7 @@
     <script src="js/asistente.js" defer></script>
     <script src="js/juego.js" defer></script>
   </head>
-  <body>
+  <body class="is-welcome-view">
     <main id="app" class="app-shell">
       <!-- Bienvenida -->
       <section id="bienvenida" class="view welcome-view is-active" aria-labelledby="welcome-title">
@@ -39,7 +39,7 @@
 
       <!-- Intro: el vídeo y la animación de respaldo se controlan desde app.js -->
       <section id="intro" class="view intro-view" aria-label="Entrada al hotel" hidden>
-        <div id="introFallback" class="intro-fallback" aria-hidden="true">
+        <div id="introFallback" class="intro-fallback" aria-hidden="true" hidden>
           <div class="zoom-frame zoom-animated">
             <img src="assets/hotel-animado.png" alt="Ilustración de un hotel de insectos" />
             <div class="asset-fallback">Hotel ilustrado</div>
@@ -48,7 +48,6 @@
             <img src="assets/hotel-real.jpg" alt="Fotografía de un hotel de insectos" />
             <div class="asset-fallback">Entrando al hotel…</div>
           </div>
-          <p>Abriendo las puertas del hotel…</p>
         </div>
         <video id="videoEntrada" class="intro-video" muted playsinline preload="metadata">
           <source src="assets/video-entrada.mp4" type="video/mp4" />
@@ -109,12 +108,12 @@
       <section id="info" class="view content-view info-view" aria-labelledby="info-title" hidden>
         <div class="content-header"><div><p class="eyebrow">Audiovisual y presentación</p><h2 id="info-title">Info</h2><p>Elige el formato que quieres consultar.</p></div></div>
         <div class="info-tabs" role="tablist" aria-label="Apartados de Info">
-          <button id="infoTabVideo" class="info-tab is-selected" type="button" role="tab" data-info-tab="video" aria-controls="infoPanelVideo" aria-selected="true">Vídeo</button>
+          <button id="infoTabVideo" class="info-tab" type="button" role="tab" data-info-tab="video" aria-controls="infoPanelVideo" aria-selected="false" tabindex="-1">Vídeo</button>
           <button id="infoTabPodcast" class="info-tab" type="button" role="tab" data-info-tab="podcast" aria-controls="infoPanelPodcast" aria-selected="false" tabindex="-1">Pódcast</button>
           <button id="infoTabCanva" class="info-tab" type="button" role="tab" data-info-tab="canva" aria-controls="infoPanelCanva" aria-selected="false" tabindex="-1">Presentación de Canva</button>
-          <button id="infoTabDesarrollada" class="info-tab" type="button" role="tab" data-info-tab="desarrollada" aria-controls="infoPanelDesarrollada" aria-selected="false" tabindex="-1">Información desarrollada</button>
+          <button id="infoTabDesarrollada" class="info-tab is-selected" type="button" role="tab" data-info-tab="desarrollada" aria-controls="infoPanelDesarrollada" aria-selected="true">Información desarrollada</button>
         </div>
-        <section id="infoPanelVideo" class="info-panel" role="tabpanel" aria-labelledby="infoTabVideo">
+        <section id="infoPanelVideo" class="info-panel" role="tabpanel" aria-labelledby="infoTabVideo" hidden>
           <div class="content-header"><div><p class="eyebrow">Vídeo del proyecto</p><h3>Una visita guiada</h3><p>El reproductor está preparado para añadir el vídeo final.</p></div></div>
           <!-- Añade assets/video-informativo.mp4 o actualiza la ruta de source cuando tengáis el vídeo. -->
           <div class="media-panel"><video id="videoInformativo" class="is-unavailable" controls preload="metadata"><source src="assets/video-informativo.mp4" type="video/mp4" /></video><div class="media-empty"><span aria-hidden="true">▷</span><h3>El vídeo llegará pronto</h3><p>Añade el archivo final del proyecto cuando esté disponible.</p></div></div>
@@ -132,7 +131,7 @@
               <iframe id="canvaPresentation" src="about:blank" title="Presentación del proyecto en Canva" loading="lazy" allow="fullscreen; autoplay; clipboard-write" allowfullscreen hidden></iframe>
             </div>
             <div class="canva-tools">
-              <button id="canvaFullscreen" class="button button-secondary" type="button" aria-pressed="false">Ver presentación a pantalla completa</button>
+              <button id="canvaFullscreen" class="button button-secondary" type="button" aria-pressed="false">Ampliar presentación</button>
               <details class="canva-materials">
                 <summary>Consultar los 7 materiales</summary>
                 <p>Abre un material sin salir de esta presentación.</p>
@@ -149,7 +148,7 @@
             </div>
           </div>
         </section>
-        <section id="infoPanelDesarrollada" class="info-panel" role="tabpanel" aria-labelledby="infoTabDesarrollada" hidden>
+        <section id="infoPanelDesarrollada" class="info-panel" role="tabpanel" aria-labelledby="infoTabDesarrollada">
           <div class="content-header"><div><p class="eyebrow">Para profundizar</p><h3>Información desarrollada</h3><p>Una guía para conocer mejor los refugios, los materiales y la vida del ecosistema.</p></div></div>
           <!-- Las tarjetas se editan en INFORMACION_GENERAL, dentro de js/app.js. -->
           <div id="infoCards" class="info-grid"></div>
@@ -237,14 +236,31 @@
       </nav>
     </details>
 
-    <nav class="quick-actions" aria-label="Acciones rápidas">
-      <button id="abrirGuia" class="quick-action" type="button"><span aria-hidden="true">☰</span><span>Qué hacer</span></button>
+    <nav class="quick-actions" aria-label="Acciones de Home" hidden>
       <button id="volverMenu" class="quick-action quick-home" type="button" title="Volver al menú principal"><span aria-hidden="true">⌂</span><span>Home</span></button>
+      <button id="abrirGuia" class="quick-action" type="button"><span aria-hidden="true">☰</span><span>Qué hacer</span></button>
     </nav>
     <button id="volverPortada" class="cover-home" type="button" title="Volver a la portada original"><span aria-hidden="true">←</span> Inicio</button>
 
     <div id="modalGuia" class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
-      <div class="modal-overlay" data-close-modal></div><article class="utility-card"><button class="modal-close" data-close-modal aria-label="Cerrar ventana">×</button><p class="eyebrow">Guía rápida</p><h2 id="guideTitle">¿Qué hacer?</h2><ol class="guide-steps"><li><strong>Empieza el recorrido</strong><span>Pulsa “Empezar” y, si quieres, salta la intro con su botón.</span></li><li><strong>Explora el hotel</strong><span>Toca los puntos para conocer sus materiales y huéspedes.</span></li><li><strong>Prueba las secciones</strong><span>Juega, escucha el pódcast y descubre el proyecto.</span></li><li><strong>Vuelve cuando quieras</strong><span>Usa “Home” para ir al menú y “Inicio” para volver a la portada.</span></li></ol></article>
+      <div class="modal-overlay" data-close-modal></div>
+      <article class="utility-card guide-card">
+        <button class="modal-close" data-close-modal aria-label="Cerrar ventana">×</button>
+        <p class="eyebrow">Tu recorrido, paso a paso</p>
+        <h2 id="guideTitle">¿Qué hacer?</h2>
+        <p class="guide-intro">Elige por dónde empezar. Puedes volver a esta guía cuando quieras desde Home.</p>
+        <ol class="guide-steps">
+          <li><span class="guide-step-number" aria-hidden="true">01</span><div><strong>Entra en el hotel</strong><span>Desde la portada, pulsa “Empezar”. Si prefieres ir directa al menú, usa “Saltar intro”.</span></div></li>
+          <li><span class="guide-step-number" aria-hidden="true">02</span><div><strong>Descubre sus siete materiales</strong><span>Abre un punto para leer qué refugio ofrece y qué función ecológica cumple. Cambia entre la ilustración y la foto real.</span><button class="guide-step-link" type="button" data-guide-go="hotel">Explorar los materiales <span aria-hidden="true">→</span></button></div></li>
+          <li><span class="guide-step-number" aria-hidden="true">03</span><div><strong>Prueba el juego</strong><span>Defiende el hotel por carriles: coloca materiales, recoge néctar y consulta tus mejores puntuaciones.</span><button class="guide-step-link" type="button" data-guide-go="juego">Ir al juego <span aria-hidden="true">→</span></button></div></li>
+          <li><span class="guide-step-number" aria-hidden="true">04</span><div><strong>Explora el proyecto</strong><span>En Info encontrarás la presentación de Canva, el vídeo, el pódcast y una guía ampliada. También puedes visitar Ecoescuelas, las preguntas frecuentes y Sobre nosotros.</span><button class="guide-step-link" type="button" data-guide-go="info">Abrir Info <span aria-hidden="true">→</span></button></div></li>
+        </ol>
+        <aside class="guide-assistant-card">
+          <span class="guide-assistant-icon" aria-hidden="true">✦</span>
+          <div><strong>¿Tienes alguna duda?</strong><p>También puedes consultar al asistente de IA sobre los insectos, los materiales, el juego o cómo funciona la web.</p></div>
+          <button id="guiaAbrirAsistente" class="guide-assistant-button" type="button">Preguntar <span aria-hidden="true">→</span></button>
+        </aside>
+      </article>
     </div>
 
     <!-- Modal de cada material -->
@@ -257,25 +273,24 @@
       </article>
     </div>
   
-    <!-- Asistente local: no necesita servicios ni claves externas. -->
+    <!-- Asistente conectado al Worker remoto del proyecto. -->
     <div class="assistant-widget">
-      <button id="assistantToggle" class="assistant-toggle" type="button" aria-controls="assistantPanel" aria-pressed="false" aria-label="Activar asistente local">
-        <span aria-hidden="true">◉</span><span id="assistantToggleLabel">Asistente · Activar</span>
+      <button id="assistantToggle" class="assistant-toggle" type="button" aria-controls="assistantPanel" aria-pressed="false" aria-label="Abrir asistente Gemini">
+        <svg class="assistant-gemini-icon" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><defs><linearGradient id="geminiGradient" x1="5" y1="27" x2="27" y2="5" gradientUnits="userSpaceOnUse"><stop stop-color="#43B7A1"/><stop offset="1" stop-color="#76A7FF"/></linearGradient></defs><path fill="url(#geminiGradient)" d="M16 2.5c1.8 7.3 6.2 11.7 13.5 13.5C22.2 17.8 17.8 22.2 16 29.5 14.2 22.2 9.8 17.8 2.5 16 9.8 14.2 14.2 9.8 16 2.5Z"/><path fill="#D9F5E8" d="M26.4 20.6c.5 2 1.7 3.2 3.6 3.7-1.9.5-3.1 1.7-3.6 3.6-.5-1.9-1.7-3.1-3.7-3.6 2-.5 3.2-1.7 3.7-3.7Z"/></svg><span id="assistantToggleLabel">Preguntar a Gemini</span>
       </button>
     </div>
     <section id="assistantPanel" class="assistant-panel" role="region" aria-labelledby="assistantTitle" aria-describedby="assistantPrivacy" hidden inert>
       <header class="assistant-header">
-        <div><p class="assistant-eyebrow">Guía del proyecto</p><h2 id="assistantTitle">Asistente del hotel</h2></div>
+        <div class="assistant-brand"><span class="assistant-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 2.5c1.8 7.3 6.2 11.7 13.5 13.5C22.2 17.8 17.8 22.2 16 29.5 14.2 22.2 9.8 17.8 2.5 16 9.8 14.2 14.2 9.8 16 2.5Z"/></svg></span><div><p class="assistant-eyebrow">Guía interactiva · Gemini</p><h2 id="assistantTitle">¿En qué te ayudo?</h2><p class="assistant-subtitle">Insectos, materiales y proyecto</p></div></div>
         <button id="assistantClose" class="assistant-close" type="button" aria-label="Desactivar y cerrar el asistente">×</button>
       </header>
       <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversación con el asistente"></div>
-      <div id="assistantQuickQuestions" class="assistant-quick-questions" aria-label="Preguntas rápidas"></div>
-      <form id="assistantForm" class="assistant-form">
+      <form id="assistantForm" class="assistant-form" aria-label="Enviar una pregunta al asistente">
         <label class="visually-hidden" for="assistantInput">Escribe una pregunta</label>
-        <input id="assistantInput" name="question" type="text" maxlength="320" autocomplete="off" placeholder="Escribe una pregunta…" />
-        <button class="assistant-send" type="submit">Enviar</button>
+        <input id="assistantInput" name="question" type="text" maxlength="320" autocomplete="off" placeholder="Escribe tu pregunta…" />
+        <button class="assistant-send" type="submit"><span>Enviar</span><span aria-hidden="true">↗</span></button>
       </form>
-      <p id="assistantPrivacy" class="assistant-privacy">Guía local: los mensajes no se envían ni se guardan. No escribas datos personales.</p>
+      <p id="assistantPrivacy" class="assistant-privacy">Asistente educativo del proyecto. No incluyas datos personales.</p>
     </section>
   </body>
 </html>

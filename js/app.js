@@ -99,8 +99,11 @@ const $ = (selector) => document.querySelector(selector);
 const views = [...document.querySelectorAll(".view")];
 let currentView = "bienvenida";
 let hotelIlustrado = true;
-let currentInfoTab = "video";
-let introTimer;
+let currentInfoTab = "desarrollada";
+let introLoadTimer = 0;
+let introStallTimer = 0;
+let introFallbackTimer = 0;
+let introSession = 0;
 
 function pushAppState(viewName, modal = null, data = {}, mode = "push") {
   const state = { hotelApp: true, view: viewName, modal, ...data };
@@ -112,13 +115,15 @@ function pushAppState(viewName, modal = null, data = {}, mode = "push") {
 
 function renderView(viewName) {
   document.body.classList.toggle("is-game-view", viewName === "juego");
+  document.body.classList.toggle("is-welcome-view", viewName === "bienvenida");
+  document.body.classList.toggle("is-hub-view", viewName === "hub");
   views.forEach((view) => {
     const shouldShow = view.id === viewName;
     view.hidden = !shouldShow;
     view.classList.toggle("is-active", shouldShow);
   });
   currentView = viewName;
-  window.dispatchEvent(new CustomEvent("hotel:viewchange", { detail: { view: viewName } }));
+  window.dispatchEvent(new CustomEvent("hotel:viewchange", { detail: { view: viewName, infoTab: currentInfoTab } }));
   document.body.classList.toggle("is-intro", viewName === "intro");
   syncActiveNavigation(viewName);
   window.requestAnimationFrame(fitHotelImage);
@@ -127,6 +132,7 @@ function renderView(viewName) {
 
 function showView(viewName, { historyMode = "push" } = {}) {
   if (viewName === currentView && !document.querySelector(".modal:not([hidden])")) return;
+  if (currentView === "intro" && viewName !== "intro") cancelIntroPlayback();
   leaveCanvaFullscreen();
   hideAllModals();
   $(".section-nav").open = false;
@@ -143,7 +149,12 @@ function syncActiveNavigation(viewName) {
     else button.removeAttribute("aria-current");
   });
   const homeButton = $("#volverMenu");
+  const guideButton = $("#abrirGuia");
   const isHub = viewName === "hub";
+  const canShowActions = viewName !== "bienvenida" && viewName !== "intro";
+  $(".quick-actions").hidden = !canShowActions;
+  homeButton.hidden = !canShowActions;
+  guideButton.hidden = !isHub;
   homeButton.classList.toggle("is-current", isHub);
   if (isHub) homeButton.setAttribute("aria-current", "page");
   else homeButton.removeAttribute("aria-current");
@@ -151,7 +162,7 @@ function syncActiveNavigation(viewName) {
 
 function setInfoTab(tabName, { history = true, focus = false } = {}) {
   const tab = document.querySelector(`[data-info-tab="${tabName}"]`);
-  const validTab = tab ? tabName : "video";
+  const validTab = tab ? tabName : "desarrollada";
   currentInfoTab = validTab;
   document.querySelectorAll("[data-info-tab]").forEach((button) => {
     const selected = button.dataset.infoTab === validTab;
@@ -162,6 +173,9 @@ function setInfoTab(tabName, { history = true, focus = false } = {}) {
   document.querySelectorAll(".info-panel").forEach((panel) => {
     panel.hidden = panel.id !== `infoPanel${validTab[0].toUpperCase()}${validTab.slice(1)}`;
   });
+  if (validTab !== "canva") $(".canva-layout").classList.remove("is-expanded");
+  updateCanvaFullscreenButton();
+  window.dispatchEvent(new CustomEvent("hotel:viewchange", { detail: { view: currentView, infoTab: validTab } }));
   if (history && currentView === "info") pushAppState("info", null, { infoTab: validTab });
   if (focus) tab?.focus();
 }
@@ -174,13 +188,9 @@ function hideAllModals() {
 function restoreHistoryState(state) {
   leaveCanvaFullscreen();
   const validView = state?.hotelApp && views.some((view) => view.id === state.view) ? state.view : "bienvenida";
-  if (validView !== "intro") {
-    window.clearTimeout(introTimer);
-    $("#videoEntrada").pause();
-    $("#videoEntrada").currentTime = 0;
-  }
+  if (validView !== "intro") cancelIntroPlayback();
   renderView(validView);
-  if (validView === "info") setInfoTab(state.infoTab || "video", { history: false });
+  if (validView === "info") setInfoTab(state.infoTab || "desarrollada", { history: false });
   hideAllModals();
   if (!state?.hotelApp || !state.modal) return;
   if (state.modal === "material") renderMaterialModal(state.materialIndex ?? 0, { history: false });
@@ -300,48 +310,24 @@ function configureCanvaEmbed() {
 function updateCanvaFullscreenButton() {
   const viewer = $(".canva-layout");
   const button = $("#canvaFullscreen");
-  const expanded = document.fullscreenElement === viewer || viewer.classList.contains("is-expanded");
+  const expanded = viewer.classList.contains("is-expanded");
   button.setAttribute("aria-pressed", String(expanded));
-  button.textContent = expanded ? "Salir de pantalla completa" : "Ver presentación a pantalla completa";
+  button.textContent = expanded ? "Cerrar vista ampliada" : "Ampliar presentación";
 }
 
-async function toggleCanvaFullscreen() {
+function toggleCanvaFullscreen() {
   const viewer = $(".canva-layout");
-  if (document.fullscreenElement === viewer) {
-    await document.exitFullscreen?.();
-    return;
-  }
-  if (viewer.classList.contains("is-expanded")) {
-    viewer.classList.remove("is-expanded");
-    updateCanvaFullscreenButton();
-    return;
-  }
-  if (viewer.requestFullscreen) {
-    try {
-      await viewer.requestFullscreen();
-      return;
-    } catch {
-      // Algunos móviles no permiten pantalla completa: el modo expandido mantiene los controles.
-    }
-  }
-  viewer.classList.add("is-expanded");
+  viewer.classList.toggle("is-expanded");
   updateCanvaFullscreenButton();
 }
 
 function leaveCanvaFullscreen() {
-  const viewer = $(".canva-layout");
-  viewer.classList.remove("is-expanded");
-  if (document.fullscreenElement === viewer) {
-    document.exitFullscreen?.().catch(() => { /* El navegador conserva el control de la salida. */ });
-  }
+  $(".canva-layout").classList.remove("is-expanded");
+  updateCanvaFullscreenButton();
 }
 
-async function openCanvaMaterial(index) {
+function openCanvaMaterial(index) {
   const viewer = $(".canva-layout");
-  if (document.fullscreenElement === viewer) {
-    try { await document.exitFullscreen(); } catch { return; }
-    if (document.fullscreenElement === viewer) return;
-  }
   viewer.classList.remove("is-expanded");
   updateCanvaFullscreenButton();
   renderMaterialModal(index);
@@ -392,12 +378,32 @@ function closeModal() {
   }
 }
 
-function goHub() {
-  window.clearTimeout(introTimer);
+function cancelIntroPlayback() {
+  window.clearTimeout(introLoadTimer);
+  window.clearTimeout(introStallTimer);
+  window.clearTimeout(introFallbackTimer);
+  introLoadTimer = 0;
+  introStallTimer = 0;
+  introFallbackTimer = 0;
+  introSession += 1;
+
+  const welcome = $("#bienvenida");
+  const button = $("#empezar");
   const video = $("#videoEntrada");
+  welcome.classList.remove("is-flying");
+  button.disabled = false;
   video.pause();
-  video.currentTime = 0;
-  if (document.fullscreenElement) document.exitFullscreen?.();
+  video.onended = null;
+  video.onerror = null;
+  video.onplaying = null;
+  video.onwaiting = null;
+  video.onstalled = null;
+  video.ontimeupdate = null;
+  video.style.display = "";
+  $("#introFallback").hidden = true;
+}
+
+function goHub() {
   showView("hub", { historyMode: "replace" });
 }
 
@@ -414,36 +420,75 @@ function toggleHotelImage() {
 function playIntroVideo() {
   showView("intro");
   const video = $("#videoEntrada");
+  const fallback = $("#introFallback");
+  const session = ++introSession;
   let movedOn = false;
-  const finish = () => { if (!movedOn) { movedOn = true; goHub(); } };
-  const useFallback = () => {
-    video.style.display = "none";
-    // La animación dura unos segundos y después lleva al menú sin dejar la pantalla vacía.
-    introTimer = window.setTimeout(finish, 3500);
+  let fallbackStarted = false;
+  const isCurrentSession = () => session === introSession;
+  const finish = () => {
+    if (!isCurrentSession() || movedOn) return;
+    movedOn = true;
+    goHub();
   };
+  const clearStallTimer = () => {
+    window.clearTimeout(introStallTimer);
+    introStallTimer = 0;
+  };
+  const armStallTimer = () => {
+    clearStallTimer();
+    introStallTimer = window.setTimeout(useFallback, 8000);
+  };
+  const useFallback = () => {
+    if (!isCurrentSession() || movedOn || fallbackStarted) return;
+    fallbackStarted = true;
+    window.clearTimeout(introLoadTimer);
+    introLoadTimer = 0;
+    clearStallTimer();
+    video.pause();
+    video.onended = null;
+    video.onerror = null;
+    video.onplaying = null;
+    video.onwaiting = null;
+    video.onstalled = null;
+    video.ontimeupdate = null;
+    video.style.display = "none";
+    fallback.hidden = false;
+    // La animación visual tiene una duración finita y el temporizador garantiza la salida.
+    introFallbackTimer = window.setTimeout(finish, 4200);
+  };
+  fallback.hidden = true;
   video.style.display = "block";
-  video.currentTime = 0;
   video.onended = finish;
   video.onerror = useFallback;
-  document.documentElement.requestFullscreen?.().catch(() => { /* En móvil/navegador bloqueado continúa en la propia página. */ });
-  const playAttempt = video.play();
-  if (playAttempt) playAttempt.catch(useFallback);
-  // Protección si el archivo está presente pero tarda demasiado o no responde.
-  window.setTimeout(() => { if (video.readyState === 0 && !movedOn) useFallback(); }, 2500);
+  video.onplaying = () => {
+    window.clearTimeout(introLoadTimer);
+    introLoadTimer = 0;
+    clearStallTimer();
+  };
+  video.onwaiting = armStallTimer;
+  video.onstalled = armStallTimer;
+  video.ontimeupdate = clearStallTimer;
+
+  // Si la descarga o el inicio de reproducción se quedan pendientes, la entrada no se bloquea.
+  introLoadTimer = window.setTimeout(useFallback, 12000);
+  try {
+    video.pause();
+    video.currentTime = 0;
+    video.load();
+    const playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(useFallback);
+  } catch {
+    useFallback();
+  }
 }
 
-// El avión atraviesa la bienvenida y su llegada inicia directamente el vídeo de entrada.
+// La entrada empieza en el mismo gesto del usuario para iniciar el vídeo sin espera.
 function startIntro() {
-  const welcome = $("#bienvenida");
   const button = $("#empezar");
-  const plane = $("#avionTransicion");
+  if (button.disabled) return;
+  cancelIntroPlayback();
   button.disabled = true;
-  welcome.classList.add("is-flying");
-  plane.addEventListener("animationend", () => {
-    welcome.classList.remove("is-flying");
-    button.disabled = false;
-    playIntroVideo();
-  }, { once: true });
+  playIntroVideo();
 }
 
 function setupMediaFallbacks() {
@@ -468,6 +513,7 @@ function setupMediaFallbacks() {
 }
 
 function init() {
+  document.body.classList.add("is-welcome-view");
   buildHotspots();
   renderGeneralInfo();
   renderAbout();
@@ -490,6 +536,19 @@ function init() {
   $("#volverMenu").addEventListener("click", () => showView("hub"));
   $("#volverPortada").addEventListener("click", () => showView("bienvenida"));
   $("#abrirGuia").addEventListener("click", () => showUtilityModal("guia"));
+  document.querySelectorAll("[data-guide-go]").forEach((button) => {
+    button.addEventListener("click", () => showView(button.dataset.guideGo, { historyMode: "replace" }));
+  });
+  $("#guiaAbrirAsistente").addEventListener("click", () => {
+    hideAllModals();
+    const assistantOpen = $("#assistantToggle").getAttribute("aria-pressed") === "true";
+    const guideState = {
+      ...(currentView === "info" ? { infoTab: currentInfoTab } : {}),
+      ...(assistantOpen ? { assistantOpen: true } : {})
+    };
+    pushAppState(currentView, null, guideState, "replace");
+    if (!assistantOpen) $("#assistantToggle").click();
+  });
   $("#alternarHotel").addEventListener("click", toggleHotelImage);
   document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => {
     showView(button.dataset.go);
@@ -515,7 +574,6 @@ function init() {
     button.addEventListener("click", () => openCanvaMaterial(Number(button.dataset.materialIndex)));
   });
   $("#canvaFullscreen").addEventListener("click", toggleCanvaFullscreen);
-  document.addEventListener("fullscreenchange", updateCanvaFullscreenButton);
   document.querySelectorAll("[data-close-modal]").forEach((node) => node.addEventListener("click", closeModal));
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
   window.addEventListener("popstate", (event) => restoreHistoryState(event.state));
