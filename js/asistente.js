@@ -51,15 +51,15 @@
       },
       {
         keywords: ["podcast", "audio", "escuchar"],
-        answer: "El pódcast está en Info, en su pestaña Pódcast. El reproductor se activa al añadir el audio assets/podcast.mp3; el título y la descripción provisional se editan en index.html."
+        answer: "El pódcast está en Info, en su pestaña Pódcast. Para activarlo, guarda el audio en assets/podcast.mp3 y configura PODCAST_SRC en js/app.js. El título y la descripción se editan en index.html."
       },
       {
         keywords: ["video del proyecto", "video informativo", "video"],
-        answer: "El vídeo del proyecto está en Info, en la pestaña Vídeo. La vista queda preparada para el archivo assets/video-informativo.mp4."
+        answer: "El vídeo del proyecto está en Info, en la pestaña Vídeo. Para activarlo, guarda el MP4 en assets/video-informativo.mp4 y configura VIDEO_INFORMATIVO_SRC en js/app.js."
       },
       {
         keywords: ["informacion desarrollada", "profundizar", "ecosistema", "microhabitat", "funcion ecologica"],
-        answer: "En Info, la pestaña Información desarrollada reúne explicaciones sobre los materiales, los huéspedes y el ecosistema. Sus tarjetas se editan en INFORMACION_GENERAL, en js/app.js."
+        answer: "En Info, Información desarrollada reúne los objetivos, quiénes son los insectos, su importancia, cómo se hizo el hotel, dónde está, sus beneficios y la motivación. El contenido se edita en INFORMACION_GENERAL, dentro de js/app.js."
       },
       {
         keywords: ["preguntas frecuentes", "faq", "dudas", "pregunta frecuente"],

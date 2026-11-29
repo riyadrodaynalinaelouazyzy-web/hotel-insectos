@@ -41,7 +41,7 @@
       <section id="intro" class="view intro-view" aria-label="Entrada al hotel" hidden>
         <div id="introFallback" class="intro-fallback" aria-hidden="true" hidden>
           <div class="zoom-frame zoom-animated">
-            <img src="assets/hotel-animado.png" alt="Ilustración de un hotel de insectos" />
+            <img src="assets/hotel-animado.jpg" alt="Ilustración de un hotel de insectos" />
             <div class="asset-fallback">Hotel ilustrado</div>
           </div>
           <div class="zoom-frame zoom-real">
@@ -95,7 +95,7 @@
         <div id="hotelScene" class="hotel-scene">
           <!-- El tamaño de este escenario se calcula en app.js para que la foto completa y los puntos compartan la misma referencia. -->
           <div id="hotelStage" class="hotel-stage">
-            <img id="imagenHotel" src="assets/hotel-animado.png" alt="Ilustración interactiva de un hotel de insectos con siete zonas" />
+          <img id="imagenHotel" src="assets/hotel-animado.jpg" alt="Ilustración interactiva de un hotel de insectos con siete zonas" />
             <!-- Los puntos se generan desde js/app.js para editar coordenadas fácilmente. -->
             <div id="puntosHotel" class="hotspots" aria-label="Zonas interactivas del hotel"></div>
           </div>
@@ -115,13 +115,13 @@
         </div>
         <section id="infoPanelVideo" class="info-panel" role="tabpanel" aria-labelledby="infoTabVideo" hidden>
           <div class="content-header"><div><p class="eyebrow">Vídeo del proyecto</p><h3>Una visita guiada</h3><p>El reproductor está preparado para añadir el vídeo final.</p></div></div>
-          <!-- Añade assets/video-informativo.mp4 o actualiza la ruta de source cuando tengáis el vídeo. -->
-          <div class="media-panel"><video id="videoInformativo" class="is-unavailable" controls preload="metadata"><source src="assets/video-informativo.mp4" type="video/mp4" /></video><div class="media-empty"><span aria-hidden="true">▷</span><h3>El vídeo llegará pronto</h3><p>Añade el archivo final del proyecto cuando esté disponible.</p></div></div>
+          <!-- Cuando esté listo, guarda el MP4 en assets/ y configura VIDEO_INFORMATIVO_SRC en js/app.js. -->
+          <div class="media-panel"><video id="videoInformativo" class="is-unavailable" controls preload="metadata" playsinline></video><div class="media-empty" role="status" aria-live="polite"><span aria-hidden="true">▷</span><h3>Vídeo pendiente</h3><p>El espacio está preparado. El vídeo se mostrará cuando se añada el archivo del proyecto.</p></div></div>
         </section>
         <section id="infoPanelPodcast" class="info-panel" role="tabpanel" aria-labelledby="infoTabPodcast" hidden>
           <div class="content-header"><div><p class="eyebrow">Para escuchar</p><h3>Pódcast</h3><p>Espacio preparado para el audio y su descripción.</p></div></div>
-          <!-- Pódcast: edita título y descripción aquí; sustituye la ruta si el audio final tiene otro nombre. -->
-          <div class="audio-panel"><div class="audio-art" aria-hidden="true">♫</div><div><h3 id="podcastHeading">El pódcast llegará pronto</h3><p id="podcastDescription">Edita el marcador en index.html y coloca el audio en assets/podcast.mp3.</p><div id="podcastPending" class="audio-pending" role="status"><span class="pending-play" aria-hidden="true">▶</span><span><strong>Reproductor preparado</strong><small>Los controles se activarán al añadir el audio.</small></span></div><audio id="audioPodcast" controls preload="metadata" hidden><source src="assets/podcast.mp3" type="audio/mpeg" /></audio></div></div>
+          <!-- Cuando esté listo, guarda el audio en assets/ y configura PODCAST_SRC en js/app.js. -->
+          <div class="audio-panel"><div class="audio-art" aria-hidden="true">♫</div><div><h3 id="podcastHeading">El pódcast llegará pronto</h3><p id="podcastDescription">El espacio está preparado. El reproductor se activará cuando se añada el audio del proyecto.</p><div id="podcastPending" class="audio-pending" role="status"><span class="pending-play" aria-hidden="true">▶</span><span><strong>Reproductor preparado</strong><small>Los controles se activarán al añadir el audio.</small></span></div><audio id="audioPodcast" controls preload="metadata" hidden></audio></div></div>
         </section>
         <section id="infoPanelCanva" class="info-panel" role="tabpanel" aria-labelledby="infoTabCanva" hidden>
           <div class="content-header"><div><p class="eyebrow">Presentación de Canva</p><h3>Una mirada al proyecto</h3><p>La presentación aparecerá aquí cuando se configure su enlace de inserción.</p></div></div>
@@ -150,8 +150,17 @@
         </section>
         <section id="infoPanelDesarrollada" class="info-panel" role="tabpanel" aria-labelledby="infoTabDesarrollada">
           <div class="content-header"><div><p class="eyebrow">Para profundizar</p><h3>Información desarrollada</h3><p>Una guía para conocer mejor los refugios, los materiales y la vida del ecosistema.</p></div></div>
-          <!-- Las tarjetas se editan en INFORMACION_GENERAL, dentro de js/app.js. -->
-          <div id="infoCards" class="info-grid"></div>
+          <!-- El contenido se edita en INFORMACION_GENERAL, dentro de js/app.js. -->
+          <div id="infoStory" class="info-story"></div>
+          <nav class="info-related" aria-label="Continuar explorando el proyecto">
+            <p class="eyebrow">Continúa explorando</p>
+            <div class="info-related-links">
+              <button type="button" class="info-related-link" data-info-tab="video"><span>Vídeo</span><small>Ver el recorrido audiovisual</small><b aria-hidden="true">→</b></button>
+              <button type="button" class="info-related-link" data-info-tab="podcast"><span>Pódcast</span><small>Escuchar el proyecto</small><b aria-hidden="true">→</b></button>
+              <button type="button" class="info-related-link" data-go="ecoescuelas"><span>Ecoescuelas</span><small>Conocer el espacio educativo</small><b aria-hidden="true">→</b></button>
+              <button type="button" class="info-related-link" data-go="nosotros"><span>Sobre nosotros</span><small>Descubrir al equipo</small><b aria-hidden="true">→</b></button>
+            </div>
+          </nav>
         </section>
       </section>
 
