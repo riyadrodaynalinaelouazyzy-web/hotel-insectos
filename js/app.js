@@ -509,7 +509,7 @@ function renderFaq() {
 function configureCanvaEmbed() {
   const placeholder = $("#canvaPlaceholder");
   const iframe = $("#canvaPresentation");
-  const embedUrl = CONFIG_CANVA_EMBED_URL.trim();
+  const embedUrl = CONFIG_CANVA_EMBED_URL.trim(https://canva.link/hq916v7lk90rvum);
   if (!embedUrl) return;
   try {
     const url = new URL(embedUrl);
