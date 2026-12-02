@@ -161,14 +161,14 @@ function appendTaxonName(container, name) {
  */
 const INFORMACION_PROYECTO = {
   objetivos: [
-    { titulo: "Investigar y construir", texto: "El documento del equipo presenta la construcción de un hotel de insectos con materiales reutilizados, después de investigar qué refugios y materiales podían utilizarse." },
-    { titulo: "Objetivo de observación", texto: "El PDF plantea comprobar si los insectos usan el hotel y propone un censo de biodiversidad de 15 días, con al menos cinco días de observación. El documento no incluye registros ni resultados de ese censo." },
+    { titulo: "Investigar y construir", texto: "Investigamos qué refugios y materiales podían utilizarse y construimos un hotel de insectos con materiales reutilizados." },
+    { titulo: "Objetivo de observación", texto: "Nos propusimos comprobar si los insectos usan el hotel y realizar un censo de biodiversidad de 15 días, con al menos cinco días de observación. No hay registros ni resultados disponibles de ese censo." },
     { titulo: "Compartir lo aprendido", texto: "El trabajo busca explicar la utilidad de los insectos y el valor educativo del hotel, diferenciando los objetivos del proyecto de los resultados que sí se han documentado." }
   ],
   materiales: ["Cañas de bambú", "Paja", "Corteza", "Piedras", "Ladrillos", "Tejas", "Hojas secas", "Un trozo de tronco", "Piñas", "Ramas"],
   notas: [
-    { titulo: "Qué queda documentado", texto: "El PDF describe la preparación de materiales y el montaje de la estructura compartimentada. Las fotografías disponibles muestran el trabajo de construcción y el hotel terminado." },
-    { titulo: "Qué no podemos afirmar", texto: "El PDF no comunica especies observadas, ocupación de los compartimentos ni resultados de un recuento. Tampoco concreta el emplazamiento final: el espacio aparece sin completar en el documento." },
+    { titulo: "Qué hicimos", texto: "Preparamos los materiales y montamos la estructura compartimentada. Las fotografías muestran el trabajo de construcción y el hotel terminado." },
+    { titulo: "Qué no podemos afirmar", texto: "No hay especies observadas, ocupación de los compartimentos ni resultados de un recuento registrados. El lugar exacto de instalación no está especificado." },
     { titulo: "Estado del proyecto", texto: "El hotel físico ya está construido. Esta web presenta el trabajo realizado y la información disponible; no anuncia revisiones futuras ni un seguimiento anual." }
   ],
   galeria: [
@@ -220,7 +220,7 @@ const INFORMACION_GENERAL = {
       { titulo: "Sin pesticidas", texto: "Evitar tratamientos químicos perjudiciales en el entorno inmediato." },
       { titulo: "Medición local", texto: "La orientación, la altura y las plantas próximas se observan o miden directamente en el emplazamiento." }
     ],
-    proyecto: "Son criterios generales de consulta. El documento del equipo no concreta el emplazamiento definitivo del hotel."
+    proyecto: "Son criterios generales de consulta. El emplazamiento definitivo del hotel no está especificado."
   },
   beneficios: [
     { titulo: "Valor educativo", texto: "Permite aprender sobre materiales, ciclos vitales, identificación y diseño de observaciones." },
@@ -255,7 +255,7 @@ const SOBRE_NOSOTROS = {
   bloques: [
     { titulo: "El equipo y el centro", texto: "Somos alumnado de 2.º de Bachillerato de Ciencias del IES Alonso de Ercilla, en Ocaña. Desarrollamos este trabajo en la asignatura de Investigación y Desarrollo Científico." },
     { titulo: "Cómo nació el proyecto", texto: "Diseñamos y construimos un hotel de insectos para estudiar qué refugios ofrecen distintos materiales y qué límites tiene un módulo escolar hecho con recursos reutilizados." },
-    { titulo: "Qué queremos compartir", texto: "Documentamos el proceso y distinguimos los insectos de otros artrópodos. El PDF plantea observar si el hotel se usa, pero no aporta resultados de observación." }
+    { titulo: "Qué queremos compartir", texto: "Documentamos el proceso y distinguimos los insectos de otros artrópodos. Nos propusimos observar si el hotel se usa, pero no hay resultados de observación disponibles." }
   ]
 };
 
@@ -282,8 +282,8 @@ const PREGUNTAS_FRECUENTES = [
   { pregunta: "¿Las arañas son insectos?", respuesta: "No. Las arañas son arácnidos y tienen cuatro pares de patas en los adultos; los insectos tienen tres pares y un par de antenas. Arañas y otros depredadores pueden usar las rendijas de ladrillos y tejas." },
   { pregunta: "¿Los ladrillos huecos son buenos nidos para abejas?", respuesta: "Los huecos anchos, abiertos por ambos extremos y de unos 20 mm del módulo no son adecuados para la mayoría de abejas que anidan en cavidades: suelen necesitar galerías más estrechas, con fondo cerrado y dimensiones apropiadas." },
   { pregunta: "¿Qué hago con las cañas selladas?", respuesta: "Déjalas en su sitio. No las abras, limpies ni retires mientras puedan contener cría en desarrollo. Revisa solo visualmente y documenta los cambios exteriores." },
-  { pregunta: "¿Qué especies introducidas se citan como ejemplos externos?", respuesta: "Algunas fuentes sobre hoteles de insectos citan Megachile sculpturalis y Isodontia mexicana como ejemplos de especies introducidas en ciertos lugares. El PDF del proyecto no registra estas especies; cualquier identificación necesita evidencias y contexto local." },
-  { pregunta: "¿Qué resultados de observación recoge el PDF?", respuesta: "El documento propone comprobar si los insectos usan el hotel y hacer un censo de biodiversidad de 15 días, con al menos cinco días de observación. No incluye registros, especies identificadas ni resultados del censo." },
+  { pregunta: "¿Qué especies introducidas se citan como ejemplos externos?", respuesta: "Algunas fuentes sobre hoteles de insectos citan Megachile sculpturalis y Isodontia mexicana como ejemplos de especies introducidas en ciertos lugares. El proyecto no registra estas especies; cualquier identificación necesita evidencias y contexto local." },
+  { pregunta: "¿Qué resultados de observación hay?", respuesta: "Nos propusimos comprobar si los insectos usan el hotel y realizar un censo de biodiversidad de 15 días, con al menos cinco días de observación. No hay registros, especies identificadas ni resultados del censo disponibles." },
   { pregunta: "¿Qué propone el programa Ecoescuelas?", respuesta: "Una metodología participativa de siete pasos: comité ambiental, ecoauditoría, plan de acción, seguimiento, integración curricular, comunicación y código de conducta. Es una explicación general del programa, no un compromiso de seguimiento futuro del hotel." },
   { pregunta: "¿El hotel garantiza más polinización o menos plagas?", respuesta: "No. Puede ofrecer refugio a ciertos invertebrados, pero los efectos dependen de la ocupación, las flores cercanas, el contexto y el mantenimiento. El proyecto debe medir resultados antes de atribuirlos al hotel." },
   { pregunta: "¿Cómo se guardan las puntuaciones del juego?", respuesta: "Los diez mejores resultados se guardan en este navegador, bajo el apodo que elija la persona que juega." }
@@ -539,9 +539,9 @@ function renderGeneralInfo() {
   hero.append(heroCopy);
   container.append(hero);
 
-  const project = makeSection("info-project-results", "Información del equipo y del PDF del proyecto", "Lo que hemos hecho y encontrado nosotros", "Este bloque recoge únicamente el proceso, los materiales y los objetivos que aparecen en el documento y en las fotografías del equipo.");
+  const project = makeSection("info-project-results", "Nuestro proyecto", "Lo que hemos hecho y encontrado nosotros", "Aquí contamos el trabajo, los materiales, los objetivos y los resultados disponibles del proyecto.");
   project.append(makeCards(INFORMACION_PROYECTO.objetivos, "info-cards-grid info-cards-three", "info-card info-objective-card"));
-  project.append(make("h5", "info-subheading", "Materiales descritos en el PDF"));
+  project.append(make("h5", "info-subheading", "Materiales del proyecto"));
   project.append(makeList(INFORMACION_PROYECTO.materiales, "info-material-chips"));
   project.append(makeCards(INFORMACION_PROYECTO.notas, "info-cards-grid info-cards-three", "info-card info-project-note-card"));
   const gallery = make("section", "info-project-gallery");

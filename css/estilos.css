@@ -606,3 +606,34 @@ body.assistant-panel-open .quick-actions,body.assistant-panel-open .section-nav{
 }
 @media(max-width:700px) and (max-height:400px){.assistant-close{flex-basis:44px;width:44px;height:44px}}
 
+/* Iconos: conservar proporción y espacio propio en tarjetas y controles móviles. */
+.card-icon,.guide-assistant-icon,.audio-art,.media-empty>span,.guide-step-number,
+.td-nectar-drop{
+  flex:0 0 auto;
+  line-height:1;
+}
+.hub-card>span:not(.card-icon){min-width:0}
+.hub-card-arrow{flex:0 0 auto;line-height:1}
+.assistant-project-icon,.assistant-brand-mark svg,.voice-toggle svg,
+.td-material-icon,.td-plant-icon,.td-enemy-icon{
+  display:block;
+  flex:0 0 auto;
+  max-width:100%;
+  max-height:100%;
+  aspect-ratio:1;
+  overflow:visible;
+}
+@media(max-width:700px){
+  .card-icon{width:clamp(2.6rem,12vw,3.2rem);height:clamp(2.6rem,12vw,3.2rem);flex-basis:clamp(2.6rem,12vw,3.2rem);font-size:clamp(1.45rem,6vw,1.8rem);line-height:1}
+  .hub-card{min-width:0;gap:.7rem;padding:1rem}
+  .td-material-icon{width:2rem;height:2rem}
+  .td-plant-icon{width:clamp(1.4rem,6vw,1.75rem);height:clamp(1.4rem,6vw,1.75rem)}
+  .td-enemy-icon{width:min(100%,1.8rem);height:auto}
+  .td-nectar-drop{display:grid;place-items:center;line-height:1}
+}
+@media(max-width:360px){
+  .hub-card{gap:.55rem;padding:.85rem}
+  .card-icon{width:2.5rem;height:2.5rem;flex-basis:2.5rem;font-size:1.4rem}
+  .hub-card-arrow{font-size:1.1rem}
+}
+
