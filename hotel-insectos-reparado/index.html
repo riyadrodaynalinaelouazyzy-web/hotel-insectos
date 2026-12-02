@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Proyecto escolar de biodiversidad: conoce los ocho refugios del hotel, los animales que podrían usarlos y cómo observarlos sin molestarlos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hotel de Insectos | Aula viva" />
+    <meta property="og:description" content="Conoce el hotel construido, sus ocho compartimentos, el proceso escolar y una guía de observación científica." />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23245c4c' d='M32 3 57 17v30L32 61 7 47V17z'/%3E%3Cpath fill='%23dce986' d='M32 13c-9 10-13 18-13 25a13 13 0 0 0 26 0c0-7-4-15-13-25zm0 10 5 15H27z'/%3E%3C/svg%3E" />
+    <title>Hotel de Insectos | Aula viva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <script src="js/app.js" defer></script>
+    <script src="js/asistente.js" defer></script>
+    <script src="js/voz.js" defer></script>
+    <script src="js/juego.js" defer></script>
+  </head>
+  <body class="is-welcome-view">
+  <a class="skip-link" href="#app">Saltar al contenido principal</a>
+  <header class="site-header" aria-label="Navegación del sitio">
+    <details class="section-nav">
+      <summary><span aria-hidden="true">☷</span><span>Apartados</span></summary>
+      <nav aria-label="Navegación principal">
+        <button type="button" data-go="hotel">1 · Los 8 compartimentos del hotel</button>
+        <button type="button" data-go="juego">2 · Juego</button>
+        <button type="button" data-go="ecoescuelas">3 · Ecoescuelas</button>
+        <button type="button" data-go="info">4 · Info</button>
+        <button type="button" data-go="preguntas">5 · Preguntas frecuentes</button>
+        <button type="button" data-go="nosotros">6 · Sobre nosotros</button>
+      </nav>
+    </details>
+
+    <nav class="quick-actions" aria-label="Navegación y controles">
+      <button id="volverMenu" class="quick-action quick-home" type="button" title="Volver al menú principal"><span aria-hidden="true">⌂</span><span>Menú</span></button>
+      <button id="volverPortada" class="quick-action" type="button" title="Volver a la portada"><span aria-hidden="true">←</span><span>Portada</span></button>
+      <button id="abrirGuia" class="quick-action" type="button"><span aria-hidden="true">☰</span><span>Qué hacer</span></button>
+      <button id="voiceToggle" class="quick-action voice-toggle" type="button" aria-pressed="false" aria-describedby="voiceStatus"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0M12 16v4m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="voiceToggleLabel">Voz</span></button>
+      <span id="voiceStatus" class="voice-status" role="status" aria-live="polite" hidden><span>Control por voz desactivado.</span><button type="button" id="voiceStatusClose" aria-label="Cerrar aviso de voz">×</button></span>
+    </nav>
+
+  </header>
+    <main id="app" class="app-shell" tabindex="-1">
+      <noscript><div class="noscript-note"><strong>Activa JavaScript para explorar la web interactiva.</strong><p>Este proyecto escolar documenta un hotel de insectos construido, sus ocho compartimentos, el proceso y una propuesta de observación de biodiversidad.</p></div></noscript>
+      <!-- Bienvenida -->
+      <section id="bienvenida" class="view welcome-view is-active" aria-labelledby="welcome-title">
+        <div class="leaf leaf-one" aria-hidden="true"></div>
+        <div class="leaf leaf-two" aria-hidden="true"></div>
+        <div class="welcome-copy">
+          <p class="eyebrow">Aula viva · exploración interactiva</p>
+          <h1 id="welcome-title">Bienvenidos al<br /><em>Hotel de Insectos</em></h1>
+          <p class="lead">Descubre qué refugios ofrece este hotel ya construido y qué pequeños animales podrían encontrar aquí un lugar cuando se instale al aire libre.</p>
+          <button id="empezar" class="button button-primary button-large">Empezar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="welcome-visual" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="hotel-illustration">
+            <div class="roof"></div><div class="floor floor-a"></div><div class="floor floor-b"></div><div class="floor floor-c"></div>
+          </div>
+          <span class="bee bee-a">🐝</span><span class="bee bee-b">🐝</span>
+        </div>
+      </section>
+
+      <!-- Intro: el vídeo y la animación de respaldo se controlan desde app.js -->
+      <section id="intro" class="view intro-view" aria-label="Entrada al hotel" hidden>
+        <div id="introFallback" class="intro-fallback" aria-hidden="true" hidden>
+          <div class="zoom-frame zoom-animated">
+            <img src="assets/hotel-animado.jpg" alt="Ilustración de un hotel de insectos" />
+            <div class="asset-fallback">Hotel ilustrado</div>
+          </div>
+          <div class="zoom-frame zoom-real">
+            <img src="assets/hotel-real.jpg" alt="Fotografía de un hotel de insectos" />
+            <div class="asset-fallback">Entrando al hotel…</div>
+          </div>
+        </div>
+        <video id="videoEntrada" class="intro-video" muted playsinline preload="metadata" poster="assets/hotel-animado.jpg" aria-label="Vídeo de entrada al Hotel de Insectos"></video>
+        <p class="intro-attribution">Animación experimental de apertura generada con IA a partir de una fotografía anterior del módulo construido.</p>
+        <button id="saltarIntro" class="button button-quiet skip-button">Saltar intro</button>
+      </section>
+
+      <!-- Hub principal -->
+      <section id="hub" class="view hub-view" aria-labelledby="hub-title" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Elige tu aventura</p>
+          <h2 id="hub-title">Dentro del hotel</h2>
+          <p>Hay muchas formas de conocer a sus habitantes.</p>
+        </div>
+        <div class="hub-grid">
+          <button class="hub-card hub-card-featured" data-go="hotel">
+            <span class="card-icon" aria-hidden="true">▦</span><span><strong>Los 8 compartimentos del hotel</strong><small>Explora la imagen y sus refugios</small></span><span class="hub-card-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="hub-card" data-go="juego">
+            <span class="card-icon" aria-hidden="true">✿</span><span><strong>Juego</strong><small>Defiende el hotel y consulta la tabla de puntuaciones</small></span><span class="hub-card-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="hub-card" data-go="ecoescuelas">
+            <span class="card-icon" aria-hidden="true">⌂</span><span><strong>Ecoescuelas</strong><small>Ideas y recursos del proyecto</small></span><span class="hub-card-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="hub-card" data-go="info">
+            <span class="card-icon" aria-hidden="true">●</span><span><strong>Info</strong><small>Guía, galería y presentación de Canva; vídeo y pódcast en preparación</small></span><span class="hub-card-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="hub-card" data-go="preguntas">
+            <span class="card-icon" aria-hidden="true">?</span><span><strong>Preguntas frecuentes</strong><small>Respuestas claras sobre el proyecto y la web</small></span><span class="hub-card-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="hub-card" data-go="nosotros">
+            <span class="card-icon" aria-hidden="true">◉</span><span><strong>Sobre nosotros</strong><small>El equipo detrás del proyecto</small></span><span class="hub-card-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Hotel interactivo -->
+      <section id="hotel" class="view content-view" aria-labelledby="hotel-title" hidden>
+        <div class="content-header">
+          <div><p class="eyebrow">Explora a tu ritmo</p><h2 id="hotel-title">El hotel, parte a parte</h2><p>Descubre los ocho compartimentos reales, qué animales podrían usarlos y qué límites tiene cada refugio.</p></div>
+          <div class="hotel-actions">
+            <button id="alternarHotel" class="button button-secondary">Ver foto real</button>
+          </div>
+        </div>
+        <div id="hotelScene" class="hotel-scene">
+          <!-- El tamaño de este escenario se calcula en app.js para que la foto completa y los puntos compartan la misma referencia. -->
+          <div id="hotelStage" class="hotel-stage">
+          <img id="imagenHotel" src="assets/hotel-animado.jpg" alt="Esquema ilustrado del hotel de insectos; no representa por separado el tronco perforado del tejado" />
+            <!-- Los puntos se generan desde js/app.js para editar coordenadas fácilmente. -->
+            <div id="puntosHotel" class="hotspots" aria-label="Zonas interactivas del hotel"></div>
+          </div>
+          <div class="scene-fallback"><span>Vista del hotel</span><small>Si la imagen no carga, consulta las ocho fichas descriptivas.</small></div>
+        </div>
+        <p class="hotel-photo-context"><strong>Dos vistas, un módulo:</strong> la ilustración es un esquema y no muestra el tronco perforado como pieza independiente. La foto real documenta una fase de taller en interior, sobre suelo y un tablero de madera prensada; no muestra su emplazamiento exterior definitivo.</p><p class="interaction-hint"><span aria-hidden="true">●</span> 8 compartimentos construidos. Selecciona un punto para leer qué muestra cada vista y qué puede ofrecer como refugio.</p>
+      </section>
+
+      <!-- Info reúne sus formatos en subapartados seleccionables. -->
+      <section id="info" class="view content-view info-view" aria-labelledby="info-title" hidden>
+        <div class="content-header"><div><p class="eyebrow">Audiovisual y presentación</p><h2 id="info-title">Info</h2><p>Elige el formato que quieres consultar.</p></div></div>
+        <div class="info-tabs" role="tablist" aria-label="Apartados de Info">
+          <button id="infoTabVideo" class="info-tab" type="button" role="tab" data-info-tab="video" aria-controls="infoPanelVideo" aria-selected="false" tabindex="-1">Vídeo</button>
+          <button id="infoTabPodcast" class="info-tab" type="button" role="tab" data-info-tab="podcast" aria-controls="infoPanelPodcast" aria-selected="false" tabindex="-1">Pódcast</button>
+          <button id="infoTabCanva" class="info-tab" type="button" role="tab" data-info-tab="canva" aria-controls="infoPanelCanva" aria-selected="false" tabindex="-1">Presentación de Canva</button>
+          <button id="infoTabDesarrollada" class="info-tab is-selected" type="button" role="tab" data-info-tab="desarrollada" aria-controls="infoPanelDesarrollada" aria-selected="true">Información desarrollada</button>
+        </div>
+        <section id="infoPanelVideo" class="info-panel" role="tabpanel" aria-labelledby="infoTabVideo" hidden>
+          <div class="content-header"><div><p class="eyebrow">Vídeo del proyecto</p><h3>Recorrido por el proyecto</h3><p>Esta sección reúne una síntesis del montaje, los materiales descritos y la información disponible del equipo.</p></div></div>
+          <div class="media-panel"><video id="videoInformativo" class="is-unavailable" controls preload="metadata" playsinline></video><div class="media-empty" role="status" aria-live="polite"><span aria-hidden="true">▷</span><h3>Resumen del recorrido</h3><p>El equipo investiga los refugios, construye el módulo con materiales reutilizados y documenta sus ocho compartimentos. El vídeo final aún no forma parte de esta versión; mientras tanto, la galería y la información desarrollada muestran el proceso y sus límites.</p></div></div>
+        </section>
+        <section id="infoPanelPodcast" class="info-panel" role="tabpanel" aria-labelledby="infoTabPodcast" hidden>
+          <div class="content-header"><div><p class="eyebrow">Para escuchar</p><h3>Pódcast</h3><p>Una síntesis sonora del proyecto escolar y de la información general sobre los hoteles de insectos.</p></div></div>
+          <div class="audio-panel"><div class="audio-art" aria-hidden="true">♫</div><div><h3 id="podcastHeading">Sinopsis del pódcast</h3><p id="podcastDescription">La pieza presenta el trabajo del alumnado, diferencia insectos de otros artrópodos y explica cómo observar el hotel sin alterar nidos ocupados.</p><div id="podcastPending" class="audio-pending" role="status"><span class="pending-play" aria-hidden="true">i</span><span><strong>Sinopsis del episodio en preparación</strong><small>El audio y el guion completo todavía no están publicados.</small></span></div><audio id="audioPodcast" controls preload="metadata" hidden></audio></div></div>
+        </section>
+        <section id="infoPanelCanva" class="info-panel" role="tabpanel" aria-labelledby="infoTabCanva" hidden>
+          <div class="content-header"><div><p class="eyebrow">Presentación de Canva</p><h3>Una mirada al proyecto</h3><p>Consulta la presentación del proyecto en Canva. Si la vista integrada no aparece, ábrela directamente en una pestaña nueva.</p></div></div>
+          <div class="canva-layout">
+            <div id="canvaViewer" class="canva-viewer">
+              <div id="canvaPlaceholder" class="canva-placeholder"><span aria-hidden="true">▣</span><strong>Abriendo la presentación…</strong><p>Si no aparece, utiliza el enlace para abrirla en Canva.</p></div>
+              <iframe id="canvaPresentation" src="about:blank" title="Presentación del proyecto en Canva" loading="lazy" allow="fullscreen; autoplay; clipboard-write" allowfullscreen hidden></iframe>
+            </div>
+            <div class="canva-tools">
+              <a id="canvaOpenNewTab" class="button button-secondary" href="https://canva.link/hq916v7lk90rvum" target="_blank" rel="noopener noreferrer">Abrir presentación en Canva ↗</a>
+              <button id="canvaFullscreen" class="button button-secondary" type="button" aria-pressed="false" hidden>Ver a pantalla completa</button>
+              <details class="canva-materials">
+                <summary>Consultar los 8 compartimentos</summary>
+                <p>Abre un material sin salir de esta presentación.</p>
+                <ol>
+                  <li><button type="button" data-material-index="0">Cañas de bambú</button></li>
+                  <li><button type="button" data-material-index="1">Paja</button></li>
+                  <li><button type="button" data-material-index="2">Corteza, líquenes y ramillas</button></li>
+                  <li><button type="button" data-material-index="3">Hojas secas</button></li>
+                  <li><button type="button" data-material-index="4">Tejas</button></li>
+                  <li><button type="button" data-material-index="5">Piedras</button></li>
+                  <li><button type="button" data-material-index="6">Ladrillos huecos</button></li>
+                  <li><button type="button" data-material-index="7">Tronco perforado</button></li>
+                </ol>
+              </details>
+            </div>
+          </div>
+        </section>
+        <section id="infoPanelDesarrollada" class="info-panel" role="tabpanel" aria-labelledby="infoTabDesarrollada">
+          <div class="content-header"><div><p class="eyebrow">Para profundizar</p><h3>Información desarrollada</h3><p>Primero: el trabajo, los materiales y los datos documentados por el equipo. Después: información complementaria basada en fuentes externas.</p></div></div>
+          <!-- El contenido del proyecto y la información externa se mantienen en bloques separados en js/app.js. -->
+          <div id="infoStory" class="info-story"></div>
+          <nav class="info-related" aria-label="Continuar explorando el proyecto">
+            <p class="eyebrow">Continúa explorando</p>
+            <div class="info-related-links">
+              <button type="button" class="info-related-link" data-info-jump="canva"><span>Presentación</span><small>Ir a la presentación de Canva</small><span class="hub-card-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="info-related-link" data-info-jump="hotel"><span>Los 8 compartimentos</span><small>Explorar las fichas del hotel</small><span class="hub-card-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="info-related-link" data-info-jump="video"><span>Vídeo</span><small>Consultar el resumen del recorrido</small><span class="hub-card-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="info-related-link" data-info-jump="podcast"><span>Pódcast</span><small>Consultar la sinopsis en preparación</small><span class="hub-card-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="info-related-link" data-go="ecoescuelas"><span>Ecoescuelas</span><small>Conocer el espacio educativo</small><span class="hub-card-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="info-related-link" data-go="nosotros"><span>Sobre nosotros</span><small>Descubrir al equipo</small><span class="hub-card-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </nav>
+        </section>
+      </section>
+
+      <section id="ecoescuelas" class="view content-view eco-view" aria-labelledby="eco-title" hidden>
+        <div class="content-header"><div><p class="eyebrow">Aprender y actuar</p><h2 id="eco-title">Ecoescuelas</h2><p id="ecoIntro"></p></div></div>
+        <div id="ecoCards" class="eco-grid"></div>
+      </section>
+
+      <section id="preguntas" class="view content-view faq-view" aria-labelledby="faq-title" hidden>
+        <div class="content-header"><div><p class="eyebrow">Respuestas rápidas</p><h2 id="faq-title">Preguntas frecuentes</h2><p>Abre cada tema para leer la respuesta.</p></div></div>
+        <div id="faqList" class="faq-list"></div>
+      </section>
+
+      <section id="nosotros" class="view content-view about-view" aria-labelledby="about-title" hidden>
+        <div class="content-header"><div><p class="eyebrow">Quiénes somos</p><h2 id="about-title">Sobre nosotros</h2><p id="aboutIntro"></p></div></div>
+          <div id="aboutCards" class="eco-grid"></div>
+      </section>
+
+      <!-- Juego educativo con ocho materiales del módulo real. -->
+      <section id="juego" class="view content-view game-view" aria-labelledby="game-title" hidden>
+        <div class="content-header"><div><p class="eyebrow">Estrategia por carriles</p><h2 id="game-title">Protege las plantas del patio</h2><p>Defiende las plantas del entorno escolar con aliados que podrían refugiarse cerca del hotel. El néctar representa el que los polinizadores recogen en las flores cercanas.</p></div></div>
+        <div class="td-layout">
+          <section class="td-play" aria-label="Partida del hotel de insectos">
+            <div class="td-dashboard" aria-label="Estado de la partida">
+              <div class="td-stat"><span>Néctar</span><strong><span aria-hidden="true">✿</span> <span id="tdNectar">250</span></strong></div>
+              <div class="td-stat"><span>Oleada</span><strong id="tdWave">Lista</strong></div>
+              <div class="td-stat"><span>Vidas</span><strong id="tdLives">♥ ♥ ♥ ♥ ♥</strong></div>
+              <div class="td-stat"><span>Plagas derrotadas</span><strong id="tdKills">0</strong></div>
+              <div class="td-stat"><span>Puntuación</span><strong id="tdScore">0</strong></div>
+            </div>
+            <div class="td-controls" aria-label="Controles de partida">
+              <button id="tdStart" class="button button-primary" type="button">Empezar oleadas</button>
+              <button id="tdPause" class="button button-secondary" type="button" disabled>Pausar</button>
+              <button id="tdReset" class="button button-secondary" type="button">Reiniciar</button>
+              <button id="tdSpeed" class="button button-secondary" type="button" aria-label="Cambiar velocidad, ahora 1 por">Velocidad 1×</button>
+            </div>
+            <p id="tdStatus" class="td-status" role="status" aria-live="polite">Prepara tu defensa. Puedes colocar materiales antes de empezar.</p>
+            <div class="td-shop-heading"><h3>Materiales defensivos</h3><span>Elige uno y toca una casilla vacía.</span></div>
+            <div id="tdShop" class="td-shop" role="toolbar" aria-label="Seleccionar uno de los ocho materiales"></div>
+            <div class="td-tools-row">
+              <button id="tdShovel" class="td-shovel" type="button" aria-pressed="false"><span aria-hidden="true">⚒</span> Pala / Retirar</button>
+              <span id="tdSelection" class="td-selection">Elige un material para colocarlo en el tablero.</span>
+            </div>
+            <div id="tdBoard" class="td-board" role="group" aria-label="Tablero de defensa de cinco carriles por siete columnas">
+              <div id="tdCells" class="td-cells"></div>
+              <div class="td-hotel" aria-hidden="true"><span>⌂</span><small>Hotel<br />de insectos</small></div>
+              <div id="tdEnemies" class="td-enemies" aria-hidden="true"></div>
+              <div id="tdProjectiles" class="td-projectiles" aria-hidden="true"></div>
+              
+              <div id="tdNectarDrops" class="td-nectar-drops" role="group" aria-label="Néctar recogible"></div>
+            </div>
+            <p class="td-instructions">Los enemigos avanzan de derecha a izquierda. La columna del hotel está protegida: si una plaga cruza hasta allí, pierdes una vida. Recoge las flores de néctar con toque o clic.</p>
+            <form id="tdSaveForm" class="td-save-form" hidden>
+              <div><strong id="tdResultTitle">Partida terminada</strong><p id="tdFinalSummary"></p></div>
+              <label for="tdPlayerName">Guarda tu puntuación con un apodo (no uses tu nombre completo)</label>
+              <div class="td-save-row"><input id="tdPlayerName" maxlength="18" autocomplete="nickname" placeholder="Explorador/a" required /><button class="button button-primary" type="submit">Guardar récord</button></div>
+              <p id="tdSaveFeedback" class="td-save-feedback" role="status"></p>
+            </form>
+          </section>
+          <aside class="leaderboard td-leaderboard" aria-labelledby="leaderboard-title">
+            <p class="eyebrow">Clasificación de este dispositivo</p><h3 id="leaderboard-title">Mejores puntuaciones</h3>
+            <div class="td-table-wrap"><table class="td-table"><thead><tr><th scope="col">Puesto</th><th scope="col">Apodo</th><th scope="col">Oleada</th><th scope="col">Puntos</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div>
+            <p class="leaderboard-note">Se guardan los diez mejores resultados en este navegador. Más adelante se puede conectar una tabla compartida.</p>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="modalGuia" class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+      <div class="modal-overlay" data-close-modal></div>
+      <article class="utility-card guide-card">
+        <button class="modal-close" data-close-modal aria-label="Cerrar ventana">×</button>
+        <p class="eyebrow">Tu recorrido, paso a paso</p>
+        <h2 id="guideTitle">¿Qué hacer?</h2>
+        <p class="guide-intro">Elige por dónde empezar. Puedes volver a esta guía cuando quieras desde Menú.</p>
+        <ol class="guide-steps">
+          <li><span class="guide-step-number" aria-hidden="true">01</span><div><strong>Entra en el hotel</strong><span>Desde la portada, pulsa “Empezar”. Si prefieres ir directamente al menú, usa “Saltar intro”.</span></div></li>
+          <li><span class="guide-step-number" aria-hidden="true">02</span><div><strong>Descubre sus ocho compartimentos</strong><span>Abre un punto para leer qué refugio ofrece y qué función ecológica cumple. Cambia entre la ilustración y la foto real.</span><button class="guide-step-link" type="button" data-guide-go="hotel">Explorar los materiales <span aria-hidden="true">→</span></button></div></li>
+          <li><span class="guide-step-number" aria-hidden="true">03</span><div><strong>Prueba el juego</strong><span>Defiende el hotel por carriles: coloca materiales, recoge néctar y consulta tus mejores puntuaciones.</span><button class="guide-step-link" type="button" data-guide-go="juego">Ir al juego <span aria-hidden="true">→</span></button></div></li>
+          <li><span class="guide-step-number" aria-hidden="true">04</span><div><strong>Explora el proyecto</strong><span>En Info encontrarás la presentación de Canva, el vídeo, el pódcast y una guía ampliada. También puedes visitar Ecoescuelas, las preguntas frecuentes y Sobre nosotros.</span><button class="guide-step-link" type="button" data-guide-go="info">Abrir Info <span aria-hidden="true">→</span></button></div></li>
+        </ol>
+        <aside class="guide-assistant-card">
+          <span class="guide-assistant-icon" aria-hidden="true">✦</span>
+          <div><strong>¿Tienes alguna duda?</strong><p>También puedes consultar el asistente del proyecto. Responde con una guía local y, si el servicio remoto está disponible, puede usarlo para ampliar algunas respuestas.</p></div>
+          <button id="guiaAbrirAsistente" class="guide-assistant-button" type="button">Preguntar <span aria-hidden="true">→</span></button>
+        </aside>
+      </article>
+    </div>
+
+    <!-- Modal de cada material -->
+    <div id="modalMaterial" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-overlay" data-close-modal></div>
+      <article class="modal-card">
+        <button class="modal-close" data-close-modal aria-label="Cerrar ventana">×</button>
+        <div id="modalImage" class="modal-image is-missing"><img id="imagenInsecto" alt="" /><div class="insect-fallback"><span id="fallbackSymbol" aria-hidden="true">⌁</span><strong>Ficha de refugio</strong><span id="fallbackOrder"></span><span id="fallbackFamily"></span><span id="fallbackGeometry"></span></div></div>
+        <div class="modal-content"><p id="modalNumber" class="eyebrow"></p><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="material-facts"><h3>Taxones asociados</h3><ul id="modalTaxa"></ul><h3>Geometría observada</h3><p id="modalGeometry"></p><h3>Diagnóstico y límites</h3><p id="modalDiagnosis"></p></div><div class="eco-note"><span aria-hidden="true">◇</span><div><strong>Función ecológica</strong><p id="modalFunction"></p></div></div></div>
+      </article>
+    </div>
+  
+    <div id="galleryModal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" hidden>
+      <div class="modal-overlay" data-close-modal></div>
+      <article class="gallery-card">
+        <button class="modal-close" data-close-modal aria-label="Cerrar galería">×</button>
+        <p id="galleryTitle" class="eyebrow">Galería del proceso</p>
+        <figure><img id="galleryImage" alt="" /><figcaption id="galleryCaption"></figcaption></figure>
+        <div class="gallery-controls"><button id="galleryPrevious" class="button button-secondary" type="button" aria-label="Fotografía anterior">Anterior</button><span id="galleryPosition" aria-live="polite"></span><button id="galleryNext" class="button button-secondary" type="button" aria-label="Fotografía siguiente">Siguiente</button></div>
+      </article>
+    </div>
+
+    <!-- Asistente educativo con guía local y posible apoyo remoto. -->
+    <div class="assistant-widget">
+      <button id="assistantToggle" class="assistant-toggle" type="button" aria-controls="assistantPanel" aria-pressed="false" aria-label="Abrir asistente del hotel">
+        <svg class="assistant-project-icon" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><defs><linearGradient id="hotelAssistantGradient" x1="5" y1="27" x2="27" y2="5" gradientUnits="userSpaceOnUse"><stop stop-color="#43B7A1"/><stop offset="1" stop-color="#76A7FF"/></linearGradient></defs><path fill="url(#hotelAssistantGradient)" d="M16 2.5c1.8 7.3 6.2 11.7 13.5 13.5C22.2 17.8 17.8 22.2 16 29.5 14.2 22.2 9.8 17.8 2.5 16 9.8 14.2 14.2 9.8 16 2.5Z"/><path fill="#D9F5E8" d="M26.4 20.6c.5 2 1.7 3.2 3.6 3.7-1.9.5-3.1 1.7-3.6 3.6-.5-1.9-1.7-3.1-3.7-3.6 2-.5 3.2-1.7 3.7-3.7Z"/></svg><span id="assistantToggleLabel">Asistente</span>
+      </button>
+    </div>
+    <section id="assistantPanel" class="assistant-panel" role="region" aria-labelledby="assistantTitle" aria-describedby="assistantPrivacy" hidden inert>
+      <header class="assistant-header">
+        <div class="assistant-brand"><span class="assistant-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 2.5c1.8 7.3 6.2 11.7 13.5 13.5C22.2 17.8 17.8 22.2 16 29.5 14.2 22.2 9.8 17.8 2.5 16 9.8 14.2 14.2 9.8 16 2.5Z"/></svg></span><div><p class="assistant-eyebrow">Guía interactiva</p><h2 id="assistantTitle">¿En qué te ayudo?</h2><p class="assistant-subtitle">Insectos, materiales y proyecto</p></div></div>
+        <div class="assistant-header-actions"><button id="assistantClear" class="assistant-clear" type="button">Limpiar conversación</button><button id="assistantClose" class="assistant-close" type="button" aria-label="Minimizar el asistente">×</button></div>
+      </header>
+      <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversación con el asistente"></div>
+      <button id="assistantShowQuestions" class="assistant-clear" type="button">Mostrar preguntas sugeridas</button><div id="assistantQuickQuestions" class="assistant-quick-questions" aria-label="Preguntas sugeridas"><button type="button">¿Qué materiales tiene el hotel?</button><button type="button">¿Las arañas son insectos?</button><button type="button">¿Cómo observo los nidos?</button><button type="button">¿Qué propone Ecoescuelas?</button></div>
+      <form id="assistantForm" class="assistant-form" aria-label="Enviar una pregunta al asistente">
+        <label class="visually-hidden" for="assistantInput">Escribe una pregunta</label>
+        <input id="assistantInput" name="question" type="text" maxlength="320" autocomplete="off" placeholder="Escribe tu pregunta…" />
+        <button class="assistant-send" type="submit"><span>Enviar</span><span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="assistantPrivacy" class="assistant-privacy">Asistente educativo del proyecto. No incluyas datos personales.</p>
+    </section>
+  </body>
+</html>
